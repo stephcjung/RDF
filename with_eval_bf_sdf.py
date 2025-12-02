@@ -93,7 +93,7 @@ class BPSDF():
         
         # Add frustum mask if provided
         if frustum_mask is not None:
-            active_mask = active_mask & frustum_mask
+            active_mask = mask_near_surface & frustum_mask
         
         W_vec[active_mask] = focus_weight
         Phi = self.build_basis_function_from_points(points)
@@ -130,7 +130,7 @@ class LiveSimulation3D:
         self.angle = 0.0
         self.z_angle = 0.0
         self.focus_radius = 0.5
-        self.focus_weight = 50.0 
+        self.focus_weight = 150.0 
         # self.focus_weight = 30.0 
         
         self.grid_res = 32 
@@ -350,7 +350,7 @@ class LiveSimulation3D:
                 cam_dir=cam_dir,
                 fov_deg=60.0,
                 near=0.01,
-                far=0.8
+                far=0.65
             )
 
             # 2. Solve SDF Approximation (with frustum filtering)
@@ -418,7 +418,7 @@ class LiveSimulation3D:
                     fov_deg=60.0,  
                     aspect=1.0,
                     near=0.01,
-                    far=0.8
+                    far=0.65
                 )
 
                 # Near-surface mask (unchanged)
